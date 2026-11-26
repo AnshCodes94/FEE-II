@@ -9,9 +9,18 @@ const style = {
 
 export function App() {
     const [movies, setMovies] = useState([]);
-
     const [title, setTitle] = useState("");
-    const filteredMovies = movies.filter((movie) => movie.title?.toLowerCase().includes(title.trim().toLowerCase()));
+
+    //debouncing 
+    const [debouncedTitle, setDebouncedTitle] = useState("");
+
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            setDebouncedTitle(title);
+        }, 900);
+
+        return () => clearTimeout(timeoutId);
+    }, [title]);
 
     useEffect(() => {
         const getMovies = async () => {
@@ -33,6 +42,10 @@ export function App() {
 
         getMovies();
     }, []);
+
+    const filteredMovies = movies.filter((movie) =>
+        movie.title?.toLowerCase().includes(debouncedTitle.trim().toLowerCase())
+    );
 
     return (
         <div className="hf bg71">
