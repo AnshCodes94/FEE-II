@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useAuthStore } from "./UseAuthStore";
 import { useNavigate, Link } from "react-router-dom";
-// import { IoCaretBackCircleSharp } from "react-icons/io5";
 import { toast } from "react-toastify";
 
 export function SignIn() {
@@ -9,7 +8,6 @@ export function SignIn() {
   const [password, setPassword] = useState("");
 
   const signIn = useAuthStore((s) => s.signIn);
-
   const navigate = useNavigate();
 
   const handleSignIn = async (e) => {
@@ -24,7 +22,7 @@ export function SignIn() {
     const result = await signIn(trimmedEmail, password);
     if (result.success) {
       toast.success("Signed in successfully!");
-      navigate("/students");
+      navigate("/studentsApp");
     } else {
       toast.error(result.message);
     }

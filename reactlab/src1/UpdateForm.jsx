@@ -5,7 +5,7 @@ import { useStudentStore } from "./useStudentStore";
 export function UpdateForm() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { students, updateStudent, isLoading } = useStudentStore();
+  const { students, updateRecord, isLoading } = useStudentStore();
 
   const [formData, setFormData] = useState({
     roll_number: "",
@@ -39,7 +39,7 @@ export function UpdateForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const updatedData = { ...formData, marks: Number(formData.marks) };
-    await updateStudent(id, updatedData);
+    await updateRecord(Number(id), updatedData);
     navigate("/studentsApp");
   };
 
