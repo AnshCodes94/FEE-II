@@ -1,78 +1,98 @@
 import { create } from "zustand";
-import { toast } from "react-toastify";
 import { supabase } from "./supabaseClient";
 
 export const useStudentStore = create((set) => ({
-    students: [],
-    isLoading: false,
-    getRecords: async () => {
-        try {
-            const { data, error } = await supabase
-                .from("students")
-                .select("*")
-                .order("id", { ascending: true });
+  students: [],
+  isLoading: false,
 
-            if (error) throw error;
-            set({ students: data });
-        } catch (err) {
-            toast.error(err.message || "Action failed...");
-        }
-    },
+  clearRecords: () => set({ students: [] }),
 
-    addRecord: async (newStudent) => {
-        set({ isLoading: true });
-        try {
-            const { data, error } = await supabase
-                .from("students")
-                .insert([newStudent])
-                .select();
+  getRecords: async () => {
+    set({ isLoading: true });
+    try {
+      const { data, error } = await supabase
+        .from("students")
+        .select("*")
+        .order("id", { ascending: true });
+      // select * from students order by id asc
 
-            if (error) throw error;
-            set((store) => ({
-                students: [...store.students, ...data],
-                isLoading: false,
-            }));
-            toast.success("Student added successfully!");
-        } catch (err) {
-            set({ isLoading: false });
-            toast.error(err.message || "Action failed...");
-        }
-    },
+      if (error) throw error;
+      set({ students: data });
+      return { success: true };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.message || "Could not load records.",
+      };
+    } finally {
+      set({ isLoading: false });
+    }
+  },
 
-    updateStudent: async (id, updatedData) => {
-        set({ isLoading: true });
-        try {
-            const { error } = await supabase
-                .from("students")
-                .update(updatedData)
-                .eq("id", id);
+  addRecord: async (newStudent) => {
+    set({ isLoading: true });
+    try {
+      const { data, error } = await supabase
+        .from("students")
+        .insert([newStudent])
+        .select();
 
-            if (error) throw error;
-            set((store) => ({
-                students: store.students.map((student) =>
-                    String(student.id) === String(id)
-                        ? { ...student, ...updatedData }
-                        : student
-                ),
-                isLoading: false,
-            }));
-            toast.success("Student updated successfully!");
-        } catch (err) {
-            set({ isLoading: false });
-            toast.error(err.message || "Action failed...");
-        }
-    },
+      if (error) throw error;
 
-    deleteRecord: async (id) => {
-        try {
-            const { error } = await supabase.from("students").delete().eq("id", id);
-            if (error) throw error;
-            set((store) => ({
-                students: store.students.filter((student) => student.id !== id),
-            }));
-            toast.success("Student removed successfully!");
-        } catch (err) {
-            toast.error(err.message || "Action failed...");
-        }
-    },
+      set((store) => ({
+        students: [...store.students, data[0]],
+      }));
+      return { success: true };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.message || "Could not add student.",
+      };
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  updateRecord: async (id, updatedData) => {
+    set({ isLoading: true });
+    try {
+      const { data, error } = await supabase
+        .from("students")
+        .update(updatedData)
+        .eq("id", id)
+        .select();
+
+      if (error) throw error;
+
+      set((store) => ({
+        students: store.students.map((student) =>
+          student.id === id ? data[0] : student,
+        ),
+      }));
+      return { success: true };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.message || "Could not update student.",
+      };
+    } finally {
+      set({ isLoading: false });
+    }
+  },
+
+  deleteRecord: async (id) => {
+    try {
+      const { error } = await supabase.from("students").delete().eq("id", id);
+      if (error) throw error;
+      set((store) => ({
+        students: store.students.filter((student) => student.id !== id),
+      }));
+      return { success: true };
+    } catch (err) {
+      return {
+        success: false,
+        message: err.message || "Could not remove student.",
+      };
+    }
+  },
 }));
