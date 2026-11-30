@@ -20,10 +20,9 @@ export function AddForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
     const studentData = { ...formData, marks: Number(formData.marks) };
     await addRecord(studentData);
-    navigate("/studentsApp");
+    navigate("/students");
   };
 
   return (
@@ -45,7 +44,7 @@ export function AddForm() {
         <button
           type="button"
           className="bg31 mb1"
-          onClick={() => navigate("/studentsApp")}
+          onClick={() => navigate("/students")}
           style={{ marginLeft: "auto", display: "block" }}
         >
           Cancel

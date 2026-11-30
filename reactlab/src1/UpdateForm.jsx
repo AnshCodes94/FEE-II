@@ -40,7 +40,7 @@ export function UpdateForm() {
     e.preventDefault();
     const updatedData = { ...formData, marks: Number(formData.marks) };
     await updateRecord(Number(id), updatedData);
-    navigate("/studentsApp");
+    navigate("/students");
   };
 
   return (
@@ -86,7 +86,6 @@ export function UpdateForm() {
           onChange={handleChange}
           required
         />
-
         <div className="fx mt1">
           <button type="submit" className="bg50" disabled={isLoading}>
             {isLoading ? "Updating..." : "Update"}
@@ -94,7 +93,7 @@ export function UpdateForm() {
           <button
             type="button"
             className="bg31"
-            onClick={() => navigate("/studentsApp")}
+            onClick={() => navigate("/students")}
           >
             Cancel
           </button>
