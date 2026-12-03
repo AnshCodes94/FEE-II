@@ -22,6 +22,7 @@ Supabase handles the backend so you don't need to build a separate server.
 
 
 
+
 APP 3: Movies Discovery App (src2)
 Search movies from the TMDB API. The search box is debounced so it doesn't fire requests on every keystroke.
 Scroll down and it loads more movies automatically (infinite scroll). Posters display in a responsive grid.
