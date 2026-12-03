@@ -1,4 +1,4 @@
-APP 1: Image Carousel
+APP 1: Image Carousel 
 A basic image slider built with Swiper. Has next/prev arrows, dots at the bottom for navigation, and it auto-plays in a loop.
 
 What I learned: Swiper saves so much time compared to building a carousel yourself. 
