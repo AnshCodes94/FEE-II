@@ -1,0 +1,34 @@
+APP 1: Image Carousel (src0)
+A basic image slider built with Swiper. Has next/prev arrows, dots at the bottom for navigation, and it auto-plays in a loop.
+
+What I learned: Swiper saves so much time compared to building a carousel yourself. 
+You just pull in the modules you need — navigation for the arrows, pagination for the dots, autoplay for the timer. 
+The loop prop makes it infinite without extra work. Styles come in separate CSS files so they don't clash with your own.
+
+Why: Super useful for any project needing a photo gallery or product showcase. Saves you from writing tons of custom CSS and JS.
+
+
+
+APP 2: Student Management System (src1)
+A complete CRUD app with Supabase auth (login/signup), protected routes, and a student records table where you can add, edit, delete, search, sort, and paginate.
+
+What I learned: Zustand stores keep global state organized — useAuthStore handles login/session, useStudentStore handles all the Supabase queries. 
+Protected routes wrap private pages so random users can't access them. React Router manages all the routing. 
+Toastify gives clean success/error notifications. Search, sort, and pagination all happen on the client side here.
+
+Why: This is basically how real dashboards are structured. Separating auth and data into different stores keeps things clean and maintainable. 
+Supabase handles the backend so you don't need to build a separate server.
+
+
+
+APP 3: Movies Discovery App (src3)
+Search movies from the TMDB API. The search box is debounced so it doesn't fire requests on every keystroke.
+Scroll down and it loads more movies automatically (infinite scroll). Posters display in a responsive grid.
+
+What I learned: Debouncing with setTimeout waits until you stop typing before hitting the API. 
+IntersectionObserver watches a sentinel element at the bottom of the page — when it comes into view, it triggers the next page load. 
+useRef holds that sentinel element. loadingRef prevents duplicate requests if you scroll fast. 
+CSS grid with auto-fit makes responsive columns without media queries. 
+API key lives in .env so it's not in the code.
+
+Why: Shows how to fetch data efficiently in production apps. Debouncing saves API calls (and money). Infinite scroll feels way better than clicking "next page" buttons. Env variables keep secrets secure.
