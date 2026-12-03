@@ -13,7 +13,7 @@ function Home() {
         </button>
       </nav>
       <main className="h95 bg50 fyc">
-        <h2>Home</h2>
+        <h2>Welcome to My App</h2>
       </main>
     </div>
   );
@@ -83,26 +83,48 @@ function Dashboard({ user, setUser }) {
           </button>
         </div>
       </nav>
-      <main className="h95 bg50 p3">
+      <Outlet />
+    </div>
+  );
+}
+
+function Page1() {
+  return (
+    <main className="h95 bg50 p3">
+      <div className="fsm">Page1</div>
+    </main>
+  );
+}
+
+function Page2() {
+  return (
+    <div className="h95 fx" style={{ gap: 0 }}>
+      <aside className="bg21 w10 p3 fy">
+        <NavLink to="/page2" end>
+          Link1
+        </NavLink>
+        <NavLink to="/page2/link2">Link2</NavLink>
+      </aside>
+      <main className="bg50 w100 p3">
         <Outlet />
       </main>
     </div>
   );
 }
 
-function Page1() {
-  return <div className="fsm">Page1</div>;
+function DisplayOne() {
+  return <div className="fsm">Display one</div>;
 }
 
-function Page2() {
-  return <div className="fsm">Page2</div>;
+function DisplayTwo() {
+  return <div className="fsm">Display two</div>;
 }
 
 function NotFound() {
   return (
-    <div className="h95 fyc">
+    <main className="h95 bg50 fyc">
       <h2>404 - Page Not Found</h2>
-    </div>
+    </main>
   );
 }
 
@@ -116,7 +138,10 @@ export default function App() {
         <Route path="/login" element={<Login setUser={setUser} />} />
         <Route element={user ? <Dashboard user={user} setUser={setUser} /> : <Navigate to="/login" replace />}>
           <Route path="/page1" element={<Page1 />} />
-          <Route path="/page2" element={<Page2 />} />
+          <Route path="/page2" element={<Page2 />}>
+            <Route index element={<DisplayOne />} />
+            <Route path="link2" element={<DisplayTwo />} />
+          </Route>
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
