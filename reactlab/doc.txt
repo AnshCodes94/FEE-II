@@ -11,7 +11,8 @@ Why: Super useful for any project needing a photo gallery or product showcase. S
 
 
 APP 2: Student Management System (src1)
-A complete CRUD app with Supabase auth (login/signup), protected routes, and a student records table where you can add, edit, delete, search, sort, and paginate.
+A complete CRUD app with Supabase auth (login/signup), protected routes, and 
+a student records table where you can add, edit, delete, search, sort, and paginate.
 
 What I learned: Zustand stores keep global state organized — useAuthStore handles login/session, useStudentStore handles all the Supabase queries. 
 Protected routes wrap private pages so random users can't access them. React Router manages all the routing. 
