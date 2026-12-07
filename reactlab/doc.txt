@@ -35,4 +35,43 @@ useRef holds that sentinel element. loadingRef prevents duplicate requests if yo
 CSS grid with auto-fit makes responsive columns without media queries. 
 API key lives in .env so it's not in the code.
 
-Why: Shows how to fetch data efficiently in production apps. Debouncing saves API calls (and money). Infinite scroll feels way better than clicking "next page" buttons. Env variables keep secrets secure.
+Why: Shows how to fetch data efficiently in production apps. 
+Debouncing saves API calls (and money). 
+Infinite scroll feels way better than clicking "next page" buttons. 
+Env variables keep secrets secure.
+
+
+
+Notes app in src folder 
+1. Which files are there in notes app ?
+The main files inside src/ are:
+
+App.jsx
+main.jsx
+Home.jsx
+SignIn.jsx
+SignUp.jsx
+Protected.jsx
+Session.jsx
+Notes.jsx
+UseAuthStore.js
+UseNotesStore.jsx
+supabaseClient.js
+index.css
+
+
+2. What is the need of those files .
+
+main.jsx — Starts the React app and loads it inside the web page.
+App.jsx — Controls all pages and routes, such as login, signup, home, and notes.
+Home.jsx — Shows the welcome page with the Login button.
+SignIn.jsx — Displays the login form and logs users into their account.
+SignUp.jsx — Displays the account registration form.
+Protected.jsx — Allows only logged-in users to open the Notes page.
+Session.jsx — Checks whether the user was previously logged in.
+Notes.jsx — Displays notes and provides add, edit, delete, and logout features.
+UseAuthStore.js — Uses Zustand to store login information and handle signup, login, and logout.
+UseNotesStore.jsx — Uses Zustand and Supabase to fetch, add, edit, and delete notes.
+supabaseClient.js — Connects the app to the Supabase database and authentication service.
+index.css — Contains the app’s colors, spacing, layout, and other visual styles.
+
