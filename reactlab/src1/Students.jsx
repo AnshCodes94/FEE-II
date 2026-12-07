@@ -16,6 +16,7 @@ export default function Students() {
   const [sortAsc, setSortAsc] = useState(true);
   const [sorted, setSorted] = useState(false);
   const [page, setPage] = useState(1);
+  const [deleteId, setDeleteId] = useState(null);
   const perPage = 5;
 
   useEffect(() => {
@@ -31,6 +32,17 @@ export default function Students() {
     } else {
       toast.error(result.message);
     }
+  }
+
+  async function confirmDelete() {
+    if (!deleteId) return;
+    const result = await deleteRecord(deleteId);
+    if (result.success) {
+      toast.success("Record deleted successfully!");
+    } else {
+      toast.error(result.message);
+    }
+    setDeleteId(null);
   }
 
   const filtered = students.filter((s) =>
@@ -117,7 +129,7 @@ export default function Students() {
                     </button>
                     <button
                       className="bg31 btn1"
-                      onClick={() => deleteRecord(student.id)}
+                      onClick={() => setDeleteId(student.id)}
                     >
                       Delete
                     </button>
@@ -149,6 +161,35 @@ export default function Students() {
           )}
         </div>
       </div>
+
+      {deleteId !== null && (
+        <div
+          className="hf fxc"
+          style={{
+            position: "fixed",
+            top: 0,
+            left: 0,
+            width: "100%",
+            backgroundColor: "rgba(0, 0, 0, 0.7)",
+            zIndex: 1000,
+          }}
+        >
+          <div className="bg70 p4 br2 b1 sh1 fyc w25">
+            <h3 className="clr1 mb1">Are you sure?</h3>
+            <p className="mb2" style={{ color: "#f1f1f1" }}>
+              You want to delete this record?
+            </p>
+            <div className="fx">
+              <button className="bg31" onClick={confirmDelete}>
+                Yes, Delete
+              </button>
+              <button className="bg50" onClick={() => setDeleteId(null)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
