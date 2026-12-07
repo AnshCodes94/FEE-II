@@ -75,3 +75,33 @@ UseNotesStore.jsx — Uses Zustand and Supabase to fetch, add, edit, and delete 
 supabaseClient.js — Connects the app to the Supabase database and authentication service.
 index.css — Contains the app’s colors, spacing, layout, and other visual styles.
 
+3. describe what is written there in each file ?
+
+main.jsx — Starts the React app and loads App.jsx inside the page.
+App.jsx — Defines the website pages and their addresses. It also checks the user session and shows toast messages.
+Home.jsx — Shows the main welcome page and provides a Login button.
+SignIn.jsx — Displays the login form. It takes the email and password and sends them to Supabase.
+SignUp.jsx — Displays the signup form. It checks the entered details and creates a new account.
+Protected.jsx — Stops users who are not logged in from opening the Notes page.
+Session.jsx — Keeps the user logged in and checks their session when the app starts.
+Notes.jsx — Displays the Notes page. It contains forms and buttons for adding, editing, and deleting notes.
+UseAuthStore.js — Stores login details such as the current user and handles signup, login, logout, and session updates.
+UseNotesStore.jsx — Stores notes and handles note operations with Supabase.
+supabaseClient.js — Creates the connection between the React app and Supabase.
+index.css — Contains the design, colors, sizes, and layout classes used in the app.
+
+4. describe flow of the system?
+
+1. The app starts from main.jsx.
+2. App.jsx decides which page should be shown.
+3. The Home page appears first.
+4. If the user is not registered, they open the signup page and create an account.
+5. Supabase creates the account, and the user goes to the login page.
+6. The user enters their email and password.
+7. UseAuthStore.js sends the login request to Supabase.
+8. If login succeeds, Protected.jsx allows the user to open the Notes page.
+9. Notes.jsx asks UseNotesStore.jsx to load the user’s saved notes.
+10. Supabase fetches only the notes belonging to the logged-in user.
+11. The user can add, edit, or delete notes.
+12. UseNotesStore.jsx updates Supabase and immediately updates the notes displayed on screen.
+13. When the user logs out, the session ends and the saved notes are cleared from the app’s memory.
