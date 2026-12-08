@@ -105,3 +105,23 @@ Ans:-
 11. The user can add, edit, or delete notes.
 12. UseNotesStore.jsx updates Supabase and immediately updates the notes displayed on screen.
 13. When the user logs out, the session ends and the saved notes are cleared from the app’s memory.
+
+
+Project:-
+1. What is the Project ?
+Ans:-SkillSync is a web-based peer-to-peer skill-sharing and learning platform. 
+It is designed as a community application where users can create profiles, list the skills they know, and connect with other people to learn new skills together.
+
+2. What is the use of Project ?
+Ans:-The main use of SkillSync is to help students and learners find the right study partners or mentors without needing expensive courses. It solves the problem of learning alone by connecting people who want to teach, learn, or collaborate on skills in an organized way.
+
+3. Five Functionalities of the Project ?
+Ans:-User Authentication & Profile Setup: Users can sign up, log in, and set up their personal profile by adding their details and skill tags.
+
+Explore Skills & Peers: Users can browse and search through different skills and find other members who have the expertise they want to learn.
+
+Connections Management: Users can send or accept connection requests to build their own learning network on the platform.
+
+Session Scheduling: Connected users can plan and manage their one-on-one or group learning sessions.
+
+Personalized Learning Plan & Dashboard: Users get a central dashboard to track their connections, upcoming sessions, and follow a structured learning plan.
