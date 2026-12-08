@@ -76,7 +76,7 @@ supabaseClient.js — Connects the app to the Supabase database and authenticati
 index.css — Contains the app’s colors, spacing, layout, and other visual styles.
 
 3. describe what is written there in each file ?
-
+Ans:-
 main.jsx — Starts the React app and loads App.jsx inside the page.
 App.jsx — Defines the website pages and their addresses. It also checks the user session and shows toast messages.
 Home.jsx — Shows the main welcome page and provides a Login button.
