@@ -46,7 +46,6 @@ Notes app in src folder
 1. Which files are there in notes app ?
 Ans:-
 The main files inside src/ are:
-
 App.jsx
 main.jsx
 Home.jsx
