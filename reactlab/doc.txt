@@ -61,7 +61,7 @@ index.css
 
 
 2. What is the need of those files .
-
+Ans:-
 main.jsx — Starts the React app and loads it inside the web page.
 App.jsx — Controls all pages and routes, such as login, signup, home, and notes.
 Home.jsx — Shows the welcome page with the Login button.
