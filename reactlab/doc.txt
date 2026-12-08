@@ -91,7 +91,7 @@ supabaseClient.js — Creates the connection between the React app and Supabase.
 index.css — Contains the design, colors, sizes, and layout classes used in the app.
 
 4. describe flow of the system?
-
+Ans:-
 1. The app starts from main.jsx.
 2. App.jsx decides which page should be shown.
 3. The Home page appears first.
