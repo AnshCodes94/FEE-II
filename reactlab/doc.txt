@@ -44,6 +44,7 @@ Env variables keep secrets secure.
 
 Notes app in src folder 
 1. Which files are there in notes app ?
+Ans:-
 The main files inside src/ are:
 
 App.jsx
