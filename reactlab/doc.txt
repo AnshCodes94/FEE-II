@@ -130,7 +130,8 @@ Personalized Learning Plan & Dashboard: Users get a central dashboard to track t
 
 1. Destructuring
 
-Destructuring is used to extract specific properties from objects and store them in separate variables. In the SkillSync project, it is used to access user details, profile information, application context values, and other required data easily. It makes the code shorter, cleaner, and easier to understand.
+Destructuring is used to extract specific properties from objects and store them in separate variables. 
+In the SkillSync project, it is used to access user details, profile information, application context values, and other required data easily. It makes the code shorter, cleaner, and easier to understand.
 
 Used in: AppContext.jsx, Explore.jsx, Profile.jsx, LearningPlan.jsx, Sessions.jsx.
 
@@ -142,13 +143,15 @@ Used in: Explore.jsx, logic.js.
 
 3. Sort
 
-The sort method is used to arrange data in a specific order. In SkillSync, profiles can be sorted alphabetically by name, according to their ratings, or by matching scores. Sessions are also arranged according to their scheduled dates.
+The sort method is used to arrange data in a specific order. 
+In SkillSync, profiles can be sorted alphabetically by name, according to their ratings, or by matching scores. Sessions are also arranged according to their scheduled dates.
 
 Used in: Explore.jsx, Sessions.jsx, logic.js.
 
 4. Map
 
-The map method is used to iterate over arrays and dynamically display data in the user interface. In SkillSync, it is used to display navigation links, user profiles, teaching skills, learning skills, connections, sessions, reviews, and learning plan milestones.
+The map method is used to iterate over arrays and dynamically display data in the user interface. 
+In SkillSync, it is used to display navigation links, user profiles, teaching skills, learning skills, connections, sessions, reviews, and learning plan milestones.
 
 It also helps transform database records into the format required by the frontend.
 
@@ -156,24 +159,28 @@ Used in: Navbar.jsx, MatchCard.jsx, Connections.jsx, Explore.jsx, Profile.jsx, S
 
 5. Reduce
 
-The reduce method is used to process array elements and calculate a single result. In SkillSync, it is mainly used to find the maximum existing ID from database records and generate the next unique ID for new users, skills, connections, sessions, reviews, learning plans, and milestones.
+The reduce method is used to process array elements and calculate a single result. 
+In SkillSync, it is mainly used to find the maximum existing ID from database records and generate the next unique ID for new users, skills, connections, sessions, reviews, learning plans, and milestones.
 
 Used in: api.js.
 
 6. Filter
 
-The filter method is used to select specific elements from an array based on given conditions. In SkillSync, it is used to exclude the current user's profile, find matching profiles, separate sent and received connection requests, display upcoming and completed sessions, and remove skills from lists.
+The filter method is used to select specific elements from an array based on given conditions. 
+In SkillSync, it is used to exclude the current user's profile, find matching profiles, separate sent and received connection requests, display upcoming and completed sessions, and remove skills from lists.
 
 Used in: Explore.jsx, Connections.jsx, Dashboard.jsx, Sessions.jsx, ProfileSetup.jsx, logic.js, api.js.
 
 7. Slice
 
-The slice method is used to extract a specific portion of an array without modifying the original array. In SkillSync, it is used to display a limited number of profiles and skills, show skill suggestions, and extract the first two initials of a user's name for their avatar.
+The slice method is used to extract a specific portion of an array without modifying the original array. 
+In SkillSync, it is used to display a limited number of profiles and skills, show skill suggestions, and extract the first two initials of a user's name for their avatar.
 
 Used in: Explore.jsx, Dashboard.jsx, ProfileSetup.jsx, ui.jsx, normalize.js.
 
 8. Spread Operator
 
-The spread operator is used to copy and expand existing arrays and objects. In SkillSync, it is used to update React state without directly modifying existing data, add new skills to lists, copy profile information, combine skill arrays, and remove duplicate values using Set.
+The spread operator is used to copy and expand existing arrays and objects. 
+In SkillSync, it is used to update React state without directly modifying existing data, add new skills to lists, copy profile information, combine skill arrays, and remove duplicate values using Set.
 
 Used in: ProfileSetup.jsx, Profile.jsx, Login.jsx, Signup.jsx, Explore.jsx, logic.js, Navbar.jsx, ui.jsx.
